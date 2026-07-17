@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinkesh Parmar — Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --panel: #121B2C;
+    --panel-2: #17233A;
+    --line: #22314A;
+    --teal: #49D3C4;
+    --amber: #F0B429;
+    --text: #E7EDF5;
+    --muted: #8B9AB3;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--teal); color: #04211D; }
+
+  /* Skip link for keyboard users */
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--teal); color:#04211D;
+    padding:10px 16px; z-index:200; border-radius:0 0 8px 0; font-family:var(--mono); font-size:.85rem;
+  }
+  .skip-link:focus{ left:0; }
+
+  a:focus-visible, button:focus-visible, .node:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* NAV */
+  header.nav{
+    position: sticky; top:0; z-index: 100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 5vw;
+    background: rgba(11,18,32,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-id{
+    font-family: var(--mono); font-size: .82rem; color: var(--teal);
+    letter-spacing: .04em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-id .dot{
+    width:8px; height:8px; border-radius:50%; background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; } 50%{ opacity: .35; }
+  }
+  nav.links{ display:flex; gap: 28px; }
+  nav.links a{
+    font-family: var(--mono); font-size: .82rem; color: var(--muted);
+    text-decoration:none; letter-spacing:.02em;
+    transition: color .15s ease;
+  }
+  nav.links a:hover{ color: var(--teal); }
+  .nav-toggle{ display:none; }
+
+  /* HERO */
+  section.hero{
+    padding: 96px 5vw 64px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size: .8rem; color: var(--amber);
+    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; display:inline-block; width:22px; height:1px; background: var(--amber);
+  }
+  h1.title{
+    font-family: var(--display); font-weight:700;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    margin: 0 0 8px; letter-spacing: -0.02em;
+  }
+  .role-line{
+    font-family: var(--mono); color: var(--teal); font-size: clamp(1rem, 2vw, 1.25rem);
+    margin: 0 0 28px;
+  }
+  .summary{
+    max-width: 700px; color: var(--muted); font-size: 1.05rem; margin-bottom: 32px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap: 14px 28px; font-family: var(--mono); font-size: .85rem;
+    color: var(--text); margin-bottom: 56px;
+  }
+  .contact-row .kv{ color: var(--muted); }
+  .contact-row a{ text-decoration: none; border-bottom: 1px dashed var(--line); padding-bottom:2px; }
+  .contact-row a:hover{ color: var(--teal); border-color: var(--teal); }
+
+  /* PIPELINE DIAGRAM */
+  .pipeline-wrap{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px clamp(16px, 4vw, 40px) 20px;
+  }
+  .pipeline-label{
+    font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .1em; margin-bottom: 18px;
+  }
+  .pipeline-svg{ width: 100%; height: auto; display:block; }
+  .node-title{ font-family: var(--display); font-weight:600; font-size: .95rem; fill: var(--text); }
+  .node-sub{ font-family: var(--mono); font-size: .68rem; fill: var(--muted); }
+  .node circle.ring{ fill: none; stroke: var(--teal); stroke-width: 1.5; opacity:.5; }
+  .node circle.core{ fill: var(--panel-2); stroke: var(--teal); stroke-width: 2; transition: fill .2s ease, transform .2s ease; }
+  a.node:hover circle.core, a.node:focus-visible circle.core{ fill: var(--teal); }
+  a.node{ cursor: pointer; }
+  .flow-line{ stroke: var(--line); stroke-width: 2; fill:none; }
+  .flow-dot{ fill: var(--amber); }
+
+  /* SECTIONS */
+  section{
+    padding: 72px 5vw; max-width: 1100px; margin: 0 auto;
+  }
+  .section-head{ display:flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+  .section-num{ font-family: var(--mono); color: var(--line); font-size: 1.6rem; font-weight:600; }
+  h2{
+    font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0;
+    font-weight: 600;
+  }
+  .section-rule{ flex:1; height:1px; background: var(--line); }
+
+  /* EXPERIENCE */
+  .job{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px clamp(18px, 4vw, 34px);
+    margin-bottom: 22px;
+  }
+  .job-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap: 8px 20px;
+    margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .job-title-block{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .status-dot{
+    width:9px; height:9px; border-radius:50%; background: var(--teal); flex-shrink:0;
+    box-shadow: 0 0 6px var(--teal);
+  }
+  .job-role{ font-family: var(--display); font-weight:600; font-size: 1.15rem; }
+  .job-company{ color: var(--teal); font-family: var(--mono); font-size: .9rem; }
+  .job-meta{ font-family: var(--mono); font-size: .78rem; color: var(--muted); text-align:right; white-space:nowrap; }
+  ul.log{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap: 14px; }
+  ul.log li{
+    padding-left: 22px; position:relative; color: var(--muted); font-size: .96rem;
+  }
+  ul.log li::before{
+    content: '›'; position:absolute; left:0; top:0; color: var(--amber); font-family: var(--mono); font-weight:600;
+  }
+  ul.log li strong{ color: var(--text); font-weight:600; }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+  }
+  .skill-block{
+    background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .skill-block h3{
+    font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing:.08em;
+    color: var(--amber); margin: 0 0 14px;
+  }
+  .pill-row{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .pill{
+    font-family: var(--mono); font-size: .78rem; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 5px 11px; border-radius: 6px;
+  }
+
+  /* EDUCATION */
+  .edu-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:18px; }
+  .edu-card{
+    background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .edu-card .school{ font-family: var(--display); font-weight:600; font-size: 1.05rem; margin-bottom:6px; }
+  .edu-card .degree{ color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
+  .edu-card .date{ font-family: var(--mono); font-size: .78rem; color: var(--teal); }
+
+  /* FOOTER */
+  footer{
+    padding: 60px 5vw 80px; max-width: 1100px; margin: 0 auto; text-align:center;
+    border-top: 1px solid var(--line); margin-top: 40px;
+  }
+  footer .cta{ font-family: var(--display); font-size: clamp(1.4rem, 3vw, 2rem); font-weight:600; margin-bottom: 18px; }
+  footer .contact-row{ justify-content:center; margin-bottom: 0; }
+  footer .fine{ margin-top: 32px; font-family: var(--mono); font-size: .72rem; color: var(--line); }
+
+  @media (max-width: 640px){
+    nav.links{ display:none; }
+    .job-head{ flex-direction:column; align-items:flex-start; }
+    .job-meta{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-id"><span class="dot" aria-hidden="true"></span> rinkesh_parmar // data_engineer</div>
+  <nav class="links" aria-label="Section navigation">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="eyebrow">Ahmedabad, Gujarat</div>
+  <h1 class="title">Rinkesh Parmar</h1>
+  <p class="role-line">Data Engineer — ETL/ELT Pipelines · Cloud Data Platforms</p>
+  <p class="summary">Results-driven data engineer building and optimizing scalable ETL/ELT pipelines, data integration workflows, and cloud-based data solutions across Azure, AWS, and GCP. Grounded in SQL, Python, and PySpark, with a track record of delivering reliable, compliant data products that hold up under regulatory scrutiny.</p>
+  <div class="contact-row">
+    <span><span class="kv">email:</span> <a href="mailto:parmarrinkesh4@gmail.com">parmarrinkesh4@gmail.com</a></span>
+    <span><span class="kv">location:</span> Ahmedabad, Gujarat</span>
+    <span><span class="kv">portfolio:</span> <a href="https://eportfolio.mygreatlearning.com/rinkesh-parmar" target="_blank" rel="noopener">eportfolio.mygreatlearning.com/rinkesh-parmar</a></span>
+  </div>
+
+  <div class="pipeline-wrap">
+    <div class="pipeline-label">career_pipeline.dag — 3 stages, all runs successful</div>
+    <svg class="pipeline-svg" viewBox="0 0 1000 190" role="img" aria-label="Career timeline shown as a pipeline diagram: Crump Life Insurance, then Home Depot, then TD Bank, current.">
+      <path class="flow-line" d="M 120 95 H 500" />
+      <path class="flow-line" d="M 500 95 H 880" />
+      <circle class="flow-dot" r="3.5">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M 120 95 H 880" />
+      </circle>
+
+      <a class="node" href="#exp-crump" aria-label="Jump to Crump Life Insurance role">
+        <circle class="ring" cx="120" cy="95" r="30"/>
+        <circle class="core" cx="120" cy="95" r="20"/>
+        <text x="120" y="145" text-anchor="middle" class="node-title">Crump / BB&amp;T</text>
+        <text x="120" y="163" text-anchor="middle" class="node-sub">2019 – 2021</text>
+      </a>
+
+      <a class="node" href="#exp-homedepot" aria-label="Jump to Home Depot role">
+        <circle class="ring" cx="500" cy="95" r="30"/>
+        <circle class="core" cx="500" cy="95" r="20"/>
+        <text x="500" y="145" text-anchor="middle" class="node-title">Home Depot</text>
+        <text x="500" y="163" text-anchor="middle" class="node-sub">2021 – 2022</text>
+      </a>
+
+      <a class="node" href="#exp-tdbank" aria-label="Jump to TD Bank role">
+        <circle class="ring" cx="880" cy="95" r="30"/>
+        <circle class="core" cx="880" cy="95" r="20" style="fill:var(--teal)"/>
+        <text x="880" y="145" text-anchor="middle" class="node-title">TD Bank</text>
+        <text x="880" y="163" text-anchor="middle" class="node-sub">2022 – Present</text>
+      </a>
+    </svg>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2>Professional Experience</h2>
+    <span class="section-rule"></span>
+  </div>
+
+  <article class="job" id="exp-tdbank">
+    <div class="job-head">
+      <div class="job-title-block">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="job-role">Data Engineer</span>
+        <span class="job-company">TD Bank</span>
+      </div>
+      <div class="job-meta">Toronto, ON &nbsp;·&nbsp; May 2022 – Present</div>
+    </div>
+    <ul class="log">
+      <li><strong>Data Validation &amp; Quality:</strong> Collaborated across cross-functional teams to design and implement validation templates, ensuring data consistency and accuracy between legacy on-premises databases and Azure Cloud environments.</li>
+      <li><strong>PII &amp; Compliance:</strong> Partnered with business stakeholders to design tokenization workflows for Personally Identifiable Information, securing data pipelines and ensuring regulatory compliance.</li>
+      <li><strong>Cloud Data Integration:</strong> Integrated scalable cloud storage solutions using PySpark, optimizing data ingestion and transformation pipelines within Azure Data Lake Storage (ADLS) and Blob Storage.</li>
+      <li><strong>Offshore Collaboration:</strong> Coordinated closely with offshore engineering teams to streamline pipeline deployments, resolve data validation anomalies, and maintain pipeline uptime.</li>
+      <li><strong>Data Governance:</strong> Worked directly with business owners to identify and monitor key data elements (KDEs), establishing continuous data quality monitoring frameworks within the enterprise data warehouse.</li>
+      <li><strong>Financial Data Reporting:</strong> Managed preparation and documentation of complex financial analysis data streams, guaranteeing high accuracy for regulatory reporting and business intelligence.</li>
+    </ul>
+  </article>
+
+  <article class="job" id="exp-homedepot">
+    <div class="job-head">
+      <div class="job-title-block">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="job-role">Data Engineer</span>
+        <span class="job-company">Home Depot</span>
+      </div>
+      <div class="job-meta">Toronto, ON &nbsp;·&nbsp; Nov 2021 – Apr 2022</div>
+    </div>
+    <ul class="log">
+      <li><strong>Clickstream Analytics:</strong> Analyzed high-volume Adobe clickstream data to extract user behavior events, powering and refining search relevance for Google Cloud Retail Search (CRS).</li>
+      <li><strong>Workflow Automation:</strong> Leveraged Apache Airflow to design, schedule, and orchestrate automated data workflows using Directed Acyclic Graphs (DAGs).</li>
+      <li><strong>API Data Troubleshooting:</strong> Investigated and resolved data inconsistency issues affecting production APIs, improving data reliability for downstream business applications.</li>
+      <li><strong>Data Profiling &amp; Insights:</strong> Performed extensive data profiling across multiple disparate sources to resolve complex business queries and deliver actionable insights to stakeholders.</li>
+      <li><strong>CI/CD Integration:</strong> Set up integration points between Bitbucket and JIRA to streamline code versioning, peer reviews, and sprint-based project tracking.</li>
+    </ul>
+  </article>
+
+  <article class="job" id="exp-crump">
+    <div class="job-head">
+      <div class="job-title-block">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="job-role">Data Engineer / Data Analyst Intern</span>
+        <span class="job-company">Crump Life Insurance (BB&amp;T) via LTI</span>
+      </div>
+      <div class="job-meta">Pennsylvania, PA &nbsp;·&nbsp; Jan 2019 – Feb 2021</div>
+    </div>
+    <ul class="log">
+      <li><strong>Data Consolidation:</strong> Merged and centralized unstructured data spreadsheets from various business units into a unified platform using MS Excel, simplifying data updating and analysis workflows.</li>
+      <li><strong>Data Cleansing:</strong> Executed rigorous data cleaning and validation protocols to eliminate redundant records, building a robust foundation for accurate reporting.</li>
+      <li><strong>Trend Analysis &amp; Forecasting:</strong> Analyzed historical insurance data to identify emerging industry trends and prepared forecasting models to support strategic planning.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2>Technical Skills</h2>
+    <span class="section-rule"></span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <h3>Cloud Platforms</h3>
+      <div class="pill-row">
+        <span class="pill">Azure Data Factory</span>
+        <span class="pill">Synapse</span>
+        <span class="pill">Databricks</span>
+        <span class="pill">Fabric</span>
+        <span class="pill">ADLS</span>
+        <span class="pill">Blob Storage</span>
+        <span class="pill">GCP</span>
+        <span class="pill">AWS</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>Data Engineering &amp; ETL</h3>
+      <div class="pill-row">
+        <span class="pill">PySpark</span>
+        <span class="pill">Apache Spark</span>
+        <span class="pill">Apache Airflow</span>
+        <span class="pill">ETL / ELT</span>
+        <span class="pill">Kafka</span>
+        <span class="pill">DBT</span>
+        <span class="pill">PII Tokenization</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>Languages &amp; Databases</h3>
+      <div class="pill-row">
+        <span class="pill">SQL</span>
+        <span class="pill">Python</span>
+        <span class="pill">R</span>
+        <span class="pill">MS SQL Server</span>
+        <span class="pill">NoSQL</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>Data Quality &amp; Governance</h3>
+      <div class="pill-row">
+        <span class="pill">Data Validation</span>
+        <span class="pill">Data Profiling</span>
+        <span class="pill">Data Integrity</span>
+        <span class="pill">Regulatory Compliance</span>
+        <span class="pill">PII Protection</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>Tools &amp; Methodologies</h3>
+      <div class="pill-row">
+        <span class="pill">JIRA</span>
+        <span class="pill">Git / Bitbucket</span>
+        <span class="pill">MS Excel</span>
+        <span class="pill">Agile / Scrum</span>
+        <span class="pill">Data Modeling</span>
+        <span class="pill">Financial Data Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2>Education</h2>
+    <span class="section-rule"></span>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="school">San Francisco Bay University</div>
+      <div class="degree">Bachelor of Science in Electrical &amp; Electronics Engineering</div>
+      <div class="date">December 2018</div>
+    </div>
+    <div class="edu-card">
+      <div class="school">Parul University (GTU)</div>
+      <div class="degree">Diploma in Electronics and Communication Engineering</div>
+      <div class="date">April 2013</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="cta">Let's build something reliable.</div>
+  <div class="contact-row">
+    <span><span class="kv">email:</span> <a href="mailto:parmarrinkesh4@gmail.com">parmarrinkesh4@gmail.com</a></span>
+    <span><span class="kv">location:</span> Ahmedabad, Gujarat</span>
+    <span><span class="kv">portfolio:</span> <a href="https://eportfolio.mygreatlearning.com/rinkesh-parmar" target="_blank" rel="noopener">view eportfolio</a></span>
+  </div>
+  <div class="fine">pipeline status: all systems nominal</div>
+</footer>
+
+</body>
+</html>
