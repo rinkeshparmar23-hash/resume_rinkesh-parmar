@@ -215,6 +215,10 @@
   .edu-card .school{ font-family: var(--display); font-weight:600; font-size: 1.05rem; margin-bottom:6px; }
   .edu-card .degree{ color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
   .edu-card .date{ font-family: var(--mono); font-size: .78rem; color: var(--teal); }
+  .cert-links{ margin-top: 14px; font-family: var(--mono); font-size: .76rem; }
+  .cert-links a{ color: var(--muted); text-decoration:none; border-bottom: 1px dashed var(--line); padding-bottom: 1px; }
+  .cert-links a:hover{ color: var(--teal); border-color: var(--teal); }
+  .cert-links .sep{ color: var(--line); margin: 0 6px; }
 
   /* FOOTER */
   footer{
@@ -240,6 +244,7 @@
   <nav class="links" aria-label="Section navigation">
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -417,20 +422,54 @@
   </div>
 </section>
 
-<section id="education">
+<section id="certifications">
   <div class="section-head">
     <span class="section-num">03</span>
+    <h2>Certifications</h2>
+    <span class="section-rule"></span>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card cert-card">
+      <div class="job-title-block" style="margin-bottom:6px;">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="school">AWS Certified Cloud Practitioner</span>
+      </div>
+      <div class="degree">Amazon Web Services (AWS)</div>
+      <div class="date">Issued November 2020</div>
+      <div class="cert-links">
+        <a href="certificates/AWS%20Certified%20Cloud%20Practitioner%20certificate.pdf" target="_blank" rel="noopener">View certificate</a>
+        <span class="sep">·</span>
+        <a href="http://aws.amazon.com/verification" target="_blank" rel="noopener">Verify on AWS</a>
+      </div>
+    </div>
+    <div class="edu-card cert-card">
+      <div class="job-title-block" style="margin-bottom:6px;">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="school">Data Engineer Professional Program</span>
+      </div>
+      <div class="degree">Prepzee — Airflow, Kafka, Azure, PySpark, Snowflake, Fabric</div>
+      <div class="date">Issued November 2025</div>
+      <div class="cert-links">
+        <a href="certificates/Data%20engineer%20certificate_Fabric.pdf" target="_blank" rel="noopener">View certificate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <span class="section-num">04</span>
     <h2>Education</h2>
     <span class="section-rule"></span>
   </div>
   <div class="edu-grid">
     <div class="edu-card">
-      <div class="school">San Francisco Bay University</div>
+      <div class="school">San Francisco Bay University, California, USA</div>
       <div class="degree">Bachelor of Science in Electrical &amp; Electronics Engineering</div>
       <div class="date">December 2018</div>
     </div>
     <div class="edu-card">
-      <div class="school">Parul University (GTU)</div>
+      <div class="school">Parul University (GTU), Gujarat, India</div>
       <div class="degree">Diploma in Electronics and Communication Engineering</div>
       <div class="date">April 2013</div>
     </div>
